@@ -1,0 +1,7 @@
+#!/bin/sh
+# Branding menu boot ISO (GRUB & syslinux). Dijalankan di direktori binary/.
+set -e
+find boot isolinux -name '*.cfg' -exec sed -i \
+	-e 's/Live system/SeeOS Live/g' \
+	-e 's/Debian GNU\/Linux/SeeOS/g' \
+	{} + 2>/dev/null || true

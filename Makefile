@@ -8,7 +8,7 @@ clean:          ## Hapus hasil build
 	-docker volume rm seeos-apt-cache
 
 lint:           ## Cek skrip shell & file konfigurasi
-	shellcheck -s sh -e SC1091 auto/* config/hooks/normal/*.hook.chroot
+	shellcheck -s sh -e SC1091 auto/* config/hooks/normal/*.hook.*
 	shellcheck build.sh docker/entrypoint.sh
 	python3 -m json.tool config/includes.chroot/usr/share/plasma/look-and-feel/org.seeos.desktop/metadata.json >/dev/null
 	python3 -m json.tool config/includes.chroot/usr/share/wallpapers/SeeOS/metadata.json >/dev/null

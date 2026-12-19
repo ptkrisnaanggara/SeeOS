@@ -1,8 +1,8 @@
 #!/bin/sh
 # Aktifkan Flathub agar aplikasi Flatpak muncul di Discover.
+# Memakai file .flatpakrepo lokal sehingga tidak butuh jaringan saat build.
 set -e
 if command -v flatpak >/dev/null 2>&1; then
 	flatpak remote-add --system --if-not-exists flathub \
-		https://dl.flathub.org/repo/flathub.flatpakrepo || \
-		echo "PERINGATAN: gagal menambah Flathub (tanpa jaringan?)"
+		/usr/share/seeos/flathub.flatpakrepo
 fi

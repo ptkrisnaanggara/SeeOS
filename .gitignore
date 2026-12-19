@@ -1,0 +1,25 @@
+# Hasil build live-build
+out/
+cache/
+chroot/
+binary/
+.build/
+*.iso
+*.hybrid.iso
+*.contents
+*.files
+*.packages
+*.zsync
+build.log
+chroot.files
+chroot.packages.*
+config/binary
+config/bootstrap
+config/chroot
+config/common
+config/source
+config/build
+config/includes.chroot/etc/seeos-release
+# Hook bawaan live-build yang di-symlink oleh `lb config`
+config/hooks/live/
+config/hooks/normal/[1-9]*

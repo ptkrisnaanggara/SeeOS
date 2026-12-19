@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "SeeOS Project"
+            }
+        ],
+        "Category": "",
+        "Description": "Tampilan default SeeOS: gelap, panel mengambang, aksen indigo-teal",
+        "Id": "org.seeos.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "SeeOS",
+        "Version": "1.0",
+        "Website": "https://github.com/ptkrisnaanggara/SeeOS"
+    },
+    "X-Plasma-APIVersion": "2"
+}

@@ -1,1 +1,103 @@
 # SeeOS
+
+**SeeOS** adalah distro Linux custom berbasis **Debian 13 "trixie"** dengan desktop **KDE Plasma 6**,
+dibangun memakai [`live-build`](https://live-team.pages.debian.net/live-manual/). Hasilnya berupa
+ISO *live* (bisa dicoba tanpa instal) yang bisa diinstal ke disk lewat installer grafis **Calamares**.
+
+## Fitur
+
+| Bagian | Isi |
+|---|---|
+| Basis | Debian 13 trixie (amd64), repo `main contrib non-free non-free-firmware` |
+| Desktop | KDE Plasma 6 (Wayland default), SDDM, KWin |
+| Tampilan | Look-and-Feel `org.seeos.desktop`: skema warna gelap *SeeOS* (aksen indigo/teal), ikon Breeze Dark, panel bawah mengambang |
+| Branding | Logo, wallpaper, `os-release` (`ID=seeos`, `ID_LIKE=debian`), latar SDDM & layar kunci, Plymouth Breeze, GRUB `SeeOS` |
+| Aplikasi | Dolphin, Konsole, Kate, Firefox ESR, Okular, Gwenview, Spectacle, Ark, KCalc, Partition Manager, Discover + Flatpak (Flathub aktif), fastfetch |
+| Hardware | Firmware Wi-Fi/GPU/audio (non-free-firmware), microcode Intel & AMD, PipeWire, Bluetooth, CUPS |
+| Installer | Calamares dengan branding SeeOS |
+| Boot | BIOS (syslinux) + UEFI (GRUB, Secure Boot via shim) |
+
+## Cara build
+
+### Opsi 1 — Docker (disarankan, jalan di distro apa pun)
+
+Butuh Docker dan ±25 GB ruang disk kosong.
+
+```bash
+./build.sh          # atau: make iso
+```
+
+ISO jadi di `out/seeos-<versi>-amd64.hybrid.iso` beserta file `.sha256`.
+Paket `.deb` yang diunduh disimpan di volume Docker `seeos-apt-cache`, jadi build berikutnya lebih cepat.
+
+### Opsi 2 — Langsung di host Debian 13
+
+```bash
+sudo apt install live-build
+sudo lb clean && sudo lb config && sudo lb build
+```
+
+### Opsi 3 — GitHub Actions
+
+Workflow `.github/workflows/build-iso.yml`:
+- **Run workflow** (manual) → ISO tersedia sebagai *artifact*.
+- Push tag `v*` (mis. `git tag v1.0 && git push --tags`) → ISO otomatis dilampirkan ke GitHub Release.
+  Karena batas aset Release 2 GiB, ISO yang lebih besar dipecah; gabungkan dengan
+  `cat seeos-*.iso.part-* > seeos.iso` lalu cek dengan `sha256sum -c`.
+
+## Mencoba ISO
+
+- **VM**: `make test-vm` (QEMU + UEFI), atau VirtualBox/GNOME Boxes.
+- **USB**: `sudo dd if=out/seeos-1.0-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+  (atau pakai Ventoy / balenaEtcher).
+- Sesi live login otomatis sebagai user `seeos` (tanpa password). Jalankan **Install SeeOS** dari menu untuk instal.
+
+## Struktur proyek
+
+```
+seeos.conf                    # Nama, versi, bahasa, zona waktu, user live  ← mulai kustomisasi di sini
+auto/config                   # Opsi live-build (distribusi, bootloader, parameter boot)
+config/package-lists/         # Daftar paket yang dimasukkan ke ISO
+config/hooks/normal/          # Skrip yang dijalankan di dalam chroot saat build
+  0100-seeos-assets           #   render logo/wallpaper SVG → PNG, susun /etc/xdg/kdeglobals
+  0200-seeos-os-release       #   identitas OS (os-release, /etc/issue)
+  0300-seeos-calamares        #   branding installer
+  0400-seeos-flatpak          #   tambahkan Flathub
+  0500-seeos-boot             #   tema Plymouth
+config/includes.chroot/       # File yang disalin apa adanya ke sistem
+  etc/xdg/                    #   default KDE untuk semua user (tema, warna, kursor, layar kunci)
+  usr/share/plasma/look-and-feel/org.seeos.desktop/   # tema global + tata letak panel
+  usr/share/color-schemes/SeeOS.colors                # skema warna
+  usr/share/seeos/wallpaper.svg                       # sumber wallpaper
+  usr/share/icons/hicolor/scalable/apps/seeos-logo.svg# logo
+  etc/calamares/branding/seeos/                       # branding installer
+docker/                       # Lingkungan build (Dockerfile + entrypoint)
+```
+
+## Kustomisasi cepat
+
+| Ingin mengubah… | Edit |
+|---|---|
+| Nama/versi/codename | `seeos.conf` |
+| Bahasa/keyboard/zona waktu sesi live | `seeos.conf` (`SEEOS_LOCALE`, `SEEOS_KEYBOARD`, `SEEOS_TIMEZONE`) |
+| Menambah/menghapus aplikasi | `config/package-lists/seeos-desktop.list.chroot` |
+| Warna sistem | `config/includes.chroot/usr/share/color-schemes/SeeOS.colors` |
+| Wallpaper | `config/includes.chroot/usr/share/seeos/wallpaper.svg` (SVG, 16:9) |
+| Logo | `config/includes.chroot/usr/share/icons/hicolor/scalable/apps/seeos-logo.svg` |
+| Panel, ikon taskbar, posisi widget | `…/look-and-feel/org.seeos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js` |
+| Menjalankan perintah saat build | tambah file `config/hooks/normal/NNNN-nama.hook.chroot` (executable) |
+
+Pengaturan di `/etc/xdg` dan tata letak panel hanya berlaku untuk **user baru** (yang belum punya
+`~/.config`). Untuk menguji ulang di sistem yang sudah ada, buat user baru atau jalankan
+`plasma-apply-lookandfeel -a org.seeos.desktop --resetLayout`.
+
+## Cek sebelum commit
+
+```bash
+make lint   # shellcheck + validasi JSON & JS
+```
+
+## Lisensi
+
+Konfigurasi & skrip: GPL-2.0-or-later. Artwork (logo & wallpaper): CC-BY-SA-4.0.
+Paket di dalam ISO mengikuti lisensi masing-masing dari Debian.

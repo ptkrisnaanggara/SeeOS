@@ -1,0 +1,26 @@
+#!/bin/sh
+# Identitas sistem: os-release, issue, lsb.
+set -e
+. /etc/seeos-release
+
+if [ ! -e /usr/lib/os-release.debian ]; then
+	dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+fi
+
+cat > /usr/lib/os-release <<OSR
+PRETTY_NAME="${SEEOS_NAME} ${SEEOS_VERSION} (${SEEOS_CODENAME})"
+NAME="${SEEOS_NAME}"
+VERSION_ID="${SEEOS_VERSION}"
+VERSION="${SEEOS_VERSION} (${SEEOS_CODENAME})"
+VERSION_CODENAME=${SEEOS_DEBIAN_RELEASE}
+ID=seeos
+ID_LIKE=debian
+HOME_URL="${SEEOS_HOME_URL}"
+SUPPORT_URL="${SEEOS_HOME_URL}"
+BUG_REPORT_URL="${SEEOS_BUG_URL}"
+LOGO=seeos-logo
+OSR
+ln -sf ../usr/lib/os-release /etc/os-release
+
+printf '%s %s \\n \\l\n\n' "${SEEOS_NAME}" "${SEEOS_VERSION}" > /etc/issue
+printf '%s %s\n' "${SEEOS_NAME}" "${SEEOS_VERSION}" > /etc/issue.net

@@ -1,0 +1,38 @@
+#!/bin/sh
+# Dipanggil oleh `lb config`. Semua opsi live-build SeeOS ada di sini.
+set -e
+
+. ./seeos.conf
+
+# Info versi yang dibaca hook saat build (file ini di-generate, tidak di-commit)
+mkdir -p config/includes.chroot/etc
+cat > config/includes.chroot/etc/seeos-release <<INFO
+SEEOS_NAME="${SEEOS_NAME}"
+SEEOS_VERSION="${SEEOS_VERSION}"
+SEEOS_CODENAME="${SEEOS_CODENAME}"
+SEEOS_DEBIAN_RELEASE="${SEEOS_DEBIAN_RELEASE}"
+SEEOS_HOME_URL="${SEEOS_HOME_URL}"
+SEEOS_BUG_URL="${SEEOS_BUG_URL}"
+INFO
+
+lb config noauto \
+	--mode debian \
+	--distribution "${SEEOS_DEBIAN_RELEASE}" \
+	--architectures amd64 \
+	--linux-flavours amd64 \
+	--archive-areas "main contrib non-free non-free-firmware" \
+	--mirror-bootstrap "${SEEOS_MIRROR}" \
+	--mirror-chroot "${SEEOS_MIRROR}" \
+	--mirror-binary "${SEEOS_MIRROR}" \
+	--security true \
+	--updates true \
+	--apt-recommends true \
+	--debian-installer none \
+	--binary-images iso-hybrid \
+	--bootloaders "grub-efi,syslinux" \
+	--iso-application "${SEEOS_NAME}" \
+	--iso-publisher "${SEEOS_NAME} Project" \
+	--iso-volume "${SEEOS_NAME} ${SEEOS_VERSION}" \
+	--image-name "seeos-${SEEOS_VERSION}" \
+	--bootappend-live "boot=live components quiet splash hostname=${SEEOS_HOSTNAME} username=${SEEOS_LIVE_USER} locales=${SEEOS_LOCALE} keyboard-layouts=${SEEOS_KEYBOARD} timezone=${SEEOS_TIMEZONE}" \
+	"${@}"

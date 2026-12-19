@@ -1,0 +1,56 @@
+# ---- KDE Plasma inti ----
+kde-plasma-desktop
+plasma-nm
+plasma-pa
+plasma-discover
+plasma-discover-backend-flatpak
+plasma-systemmonitor
+plasma-browser-integration
+kinfocenter
+systemsettings
+powerdevil
+bluedevil
+kscreen
+kde-config-gtk-style
+breeze-gtk-theme
+xdg-desktop-portal-kde
+sddm
+sddm-theme-breeze
+plymouth
+plymouth-theme-breeze
+
+# ---- Aplikasi bawaan ----
+konsole
+dolphin
+kate
+ark
+gwenview
+okular
+kde-spectacle
+kcalc
+partitionmanager
+firefox-esr
+fastfetch
+flatpak
+
+# ---- Sistem, jaringan, audio ----
+network-manager
+bluez
+pipewire-audio
+wireplumber
+cups
+sudo
+locales
+curl
+wget
+nano
+librsvg2-bin
+
+# ---- Font ----
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-hack
+
+# ---- Installer ----
+calamares
+calamares-settings-debian

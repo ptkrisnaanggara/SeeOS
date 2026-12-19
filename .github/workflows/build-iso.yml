@@ -1,0 +1,63 @@
+name: Build SeeOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - run: make lint
+
+  build:
+    needs: lint
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kosongkan ruang disk runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -af
+          df -h /
+
+      - name: Build ISO
+        run: ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seeos-iso
+          path: |
+            out/*.iso
+            out/*.sha256
+          compression-level: 0
+
+      # Aset GitHub Release maksimal 2 GiB, jadi ISO dipecah bila perlu.
+      # Gabungkan kembali dengan: cat seeos-*.iso.part-* > seeos.iso
+      - name: Siapkan aset rilis
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          mkdir -p release
+          for f in out/*.iso; do
+            if [ "$(stat -c%s "$f")" -gt 2000000000 ]; then
+              split -b 1900M -d "$f" "release/$(basename "$f").part-"
+            else
+              cp "$f" release/
+            fi
+          done
+          cp out/*.sha256 release/
+
+      - name: Rilis (untuk tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*

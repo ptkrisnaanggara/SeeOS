@@ -1,0 +1,12 @@
+[KDE]
+LookAndFeelPackage=org.seeos.desktop
+widgetStyle=Breeze
+SingleClick=false
+
+[Icons]
+Theme=breeze-dark
+
+[General]
+ColorScheme=SeeOS
+font=Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Hack,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1

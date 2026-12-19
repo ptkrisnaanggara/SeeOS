@@ -1,0 +1,39 @@
+---
+componentName:  seeos
+
+welcomeStyleCalamares:   true
+welcomeExpandingLogo:    true
+windowExpanding:         normal
+windowSize:              860px,600px
+windowPlacement:         center
+
+strings:
+    productName:         SeeOS
+    shortProductName:    SeeOS
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       SeeOS 1.0
+    shortVersionedName:  SeeOS 1.0
+    bootloaderEntryName: SeeOS
+    productUrl:          https://github.com/ptkrisnaanggara/SeeOS
+    supportUrl:          https://github.com/ptkrisnaanggara/SeeOS/issues
+    knownIssuesUrl:      https://github.com/ptkrisnaanggara/SeeOS/issues
+    releaseNotesUrl:     https://github.com/ptkrisnaanggara/SeeOS/releases
+
+sidebar:    widget
+navigation: widget
+
+images:
+    productLogo:         "seeos-logo.png"
+    productIcon:         "seeos-logo.png"
+    productWelcome:      "welcome.png"
+
+# show.qml & slide disalin dari branding Debian oleh hook build
+slideshow:     "show.qml"
+slideshowAPI:  2
+
+style:
+   SidebarBackground:        "#16181F"
+   SidebarText:              "#E6E8EF"
+   SidebarTextCurrent:       "#FFFFFF"
+   SidebarBackgroundCurrent: "#6366F1"

@@ -1,0 +1,30 @@
+#!/bin/sh
+# Render logo & wallpaper SVG ke PNG, lalu susun /etc/xdg/kdeglobals.
+set -e
+
+LOGO=/usr/share/icons/hicolor/scalable/apps/seeos-logo.svg
+for s in 16 22 24 32 48 64 128 256 512; do
+	d="/usr/share/icons/hicolor/${s}x${s}/apps"
+	mkdir -p "$d"
+	rsvg-convert -w "$s" -h "$s" "$LOGO" -o "$d/seeos-logo.png"
+done
+mkdir -p /usr/share/pixmaps
+cp /usr/share/icons/hicolor/256x256/apps/seeos-logo.png /usr/share/pixmaps/seeos-logo.png
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor 2>/dev/null || true
+
+WP=/usr/share/wallpapers/SeeOS/contents
+mkdir -p "$WP/images"
+rm -f "$WP/images/.keep"
+for res in 1920x1080 2560x1440 3840x2160; do
+	rsvg-convert -w "${res%x*}" -h "${res#*x}" /usr/share/seeos/wallpaper.svg -o "$WP/images/${res}.png"
+done
+rsvg-convert -w 400 -h 225 /usr/share/seeos/wallpaper.svg -o "$WP/screenshot.png"
+
+# kdeglobals = pengaturan dasar + grup warna dari skema SeeOS
+{
+	cat /etc/xdg/kdeglobals.seeos-base
+	echo
+	sed -n '/^\[ColorEffects:/,$p' /usr/share/color-schemes/SeeOS.colors \
+		| sed '/^\[General\]/,/^$/d'
+} > /etc/xdg/kdeglobals
+rm -f /etc/xdg/kdeglobals.seeos-base

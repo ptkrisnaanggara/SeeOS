@@ -15,6 +15,9 @@ SEEOS_HOME_URL="${SEEOS_HOME_URL}"
 SEEOS_BUG_URL="${SEEOS_BUG_URL}"
 INFO
 
+# Firmware didaftar manual di config/package-lists/seeos-firmware.list.chroot.
+# Deteksi otomatis dimatikan karena ikut menarik paket *-installer (contrib)
+# yang mengunduh firmware saat instal dan gagal di dalam chroot build.
 lb config noauto \
 	--mode debian \
 	--distribution "${SEEOS_DEBIAN_RELEASE}" \
@@ -28,6 +31,8 @@ lb config noauto \
 	--updates true \
 	--apt-recommends true \
 	--debian-installer none \
+	--firmware-chroot false \
+	--firmware-binary false \
 	--binary-images iso-hybrid \
 	--bootloaders "grub-efi,syslinux" \
 	--iso-application "${SEEOS_NAME}" \

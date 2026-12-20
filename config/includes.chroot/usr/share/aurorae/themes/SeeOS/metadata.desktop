@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SeeOS
+Comment=SeeOS window decoration with macOS-style traffic-light buttons
+X-KDE-PluginInfo-Author=SeeOS Project
+X-KDE-PluginInfo-Name=SeeOS
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL-2.0-or-later
+X-KDE-PluginInfo-Category=
+X-Plasma-API=declarativeappletscript

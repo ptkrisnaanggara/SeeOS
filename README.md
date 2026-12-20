@@ -1,25 +1,25 @@
-# SeeOS
+<p align="center"><img src="docs/brand/seeos-wordmark.svg" alt="SeeOS" width="420"></p>
 
 **SeeOS** adalah distro Linux custom berbasis **Debian 13 "trixie"** dengan desktop **KDE Plasma 6**,
 dibangun memakai [`live-build`](https://live-team.pages.debian.net/live-manual/). Hasilnya berupa
 ISO *live* (bisa dicoba tanpa instal) yang bisa diinstal ke disk lewat installer grafis **Calamares**.
+Tampilannya terinspirasi macOS: menu bar global di atas, dock mengambang di bawah, dan tombol
+jendela "lampu lalu lintas" di kiri.
 
 ## Screenshot
 
-![Desktop SeeOS](docs/screenshots/02-desktop.jpg)
+![Desktop SeeOS](docs/screenshots/01-desktop.jpg)
 
 | | |
 |---|---|
-| ![Menu aplikasi](docs/screenshots/03-menu.jpg) | ![Dolphin & Konsole](docs/screenshots/04-apps.jpg) |
-| Menu aplikasi (Kickoff) dengan logo SeeOS | Dolphin & Konsole + fastfetch |
-| ![Tentang sistem](docs/screenshots/05-about.jpg) | ![Skema warna](docs/screenshots/06-settings-colors.jpg) |
-| Pusat Info — "Tentang Sistem Ini" | System Settings — skema warna SeeOS |
-| ![Layar login](docs/screenshots/07-login.jpg) | ![Installer](docs/screenshots/08-installer.jpg) |
-| Layar login SDDM | Installer Calamares bermerek SeeOS* |
-| ![Pusat Selamat Datang](docs/screenshots/01-welcome.jpg) | |
-| Pusat Selamat Datang saat login pertama | |
+| ![Menu aplikasi](docs/screenshots/02-menu.jpg) | ![Launchpad](docs/screenshots/03-launchpad.jpg) |
+| Menu aplikasi dari logo SeeOS di menu bar | Launchpad layar penuh dari ikon pertama dock |
+| ![Dolphin & Konsole](docs/screenshots/04-apps.jpg) | ![Tentang sistem](docs/screenshots/05-about.jpg) |
+| Global menu (menu Kate di menu bar), fastfetch dengan logo SeeOS | Pusat Info — "Tentang Sistem Ini" |
+| ![Installer](docs/screenshots/06-installer.jpg) | |
+| Installer Calamares bertema gelap* | |
 
-<sub>Diambil dari rootfs ISO SeeOS 1.0 yang dijalankan di display virtual (sesi Plasma X11, render
+<sub>Diambil dari rootfs SeeOS 1.0 yang dijalankan di display virtual (sesi Plasma X11, render
 perangkat lunak). \*Peringatan merah di installer muncul karena lingkungan screenshot tidak punya disk.</sub>
 
 ## Fitur
@@ -28,11 +28,11 @@ perangkat lunak). \*Peringatan merah di installer muncul karena lingkungan scree
 |---|---|
 | Basis | Debian 13 trixie (amd64), repo `main contrib non-free non-free-firmware` |
 | Desktop | KDE Plasma 6 (Wayland default), SDDM, KWin |
-| Tampilan | Look-and-Feel `org.seeos.desktop`: skema warna gelap *SeeOS* (aksen indigo/teal), ikon Breeze Dark, panel bawah mengambang |
+| Tampilan | Look-and-Feel `org.seeos.desktop` ala macOS: menu bar atas (logo SeeOS, global menu, tray, jam), dock mengambang (Launchpad, aplikasi, Tong Sampah), dekorasi Aurorae *SeeOS* dengan tombol tutup/minimalkan/maksimalkan di kiri, skema warna gelap *SeeOS* (aksen biru), ikon Breeze Dark |
 | Branding | Logo, wallpaper, `os-release` (`ID=seeos`, `ID_LIKE=debian`), latar SDDM & layar kunci, Plymouth Breeze, GRUB `SeeOS` |
-| Aplikasi | Dolphin, Konsole, Kate, Firefox ESR, Okular, Gwenview, Spectacle, Ark, KCalc, Partition Manager, Discover + Flatpak (Flathub aktif), fastfetch |
+| Aplikasi | Dolphin, Konsole, Kate, Firefox ESR, Okular, Gwenview, Spectacle, Ark, KCalc, Partition Manager, Discover + Flatpak (Flathub aktif), fastfetch dengan logo SeeOS |
 | Hardware | Firmware Wi-Fi/GPU/audio (non-free-firmware), microcode Intel & AMD, PipeWire, Bluetooth, CUPS |
-| Installer | Calamares dengan branding SeeOS |
+| Installer | Calamares bertema gelap SeeOS, dijalankan lewat `seeos-install` |
 | Boot | BIOS (syslinux) + UEFI (GRUB, Secure Boot via shim) |
 
 ## Cara build
@@ -87,7 +87,11 @@ config/includes.chroot/       # File yang disalin apa adanya ke sistem
   usr/share/plasma/look-and-feel/org.seeos.desktop/   # tema global + tata letak panel
   usr/share/color-schemes/SeeOS.colors                # skema warna
   usr/share/seeos/wallpaper.svg                       # sumber wallpaper
-  usr/share/icons/hicolor/scalable/apps/seeos-logo.svg# logo
+docs/brand/                   # logo resmi (SVG) + gambar asli
+  usr/share/icons/hicolor/scalable/apps/seeos-logo.svg# logo (versi wordmark di usr/share/seeos/)
+  usr/share/aurorae/themes/SeeOS/                     # dekorasi jendela (tombol lampu lalu lintas)
+  etc/xdg/fastfetch/ + usr/share/seeos/fastfetch-logo.txt  # logo & warna fastfetch
+  usr/bin/seeos-install                               # peluncur Calamares bertema
   etc/calamares/branding/seeos/                       # branding installer
 docker/                       # Lingkungan build (Dockerfile + entrypoint)
 ```
@@ -101,8 +105,9 @@ docker/                       # Lingkungan build (Dockerfile + entrypoint)
 | Menambah/menghapus aplikasi | `config/package-lists/seeos-desktop.list.chroot` |
 | Warna sistem | `config/includes.chroot/usr/share/color-schemes/SeeOS.colors` |
 | Wallpaper | `config/includes.chroot/usr/share/seeos/wallpaper.svg` (SVG, 16:9) |
-| Logo | `config/includes.chroot/usr/share/icons/hicolor/scalable/apps/seeos-logo.svg` |
-| Panel, ikon taskbar, posisi widget | `…/look-and-feel/org.seeos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js` |
+| Logo | `…/icons/hicolor/scalable/apps/seeos-logo.svg` + `…/usr/share/seeos/seeos-wordmark*.svg` |
+| Tombol & bingkai jendela | `config/includes.chroot/usr/share/aurorae/themes/SeeOS/` |
+| Menu bar, isi dock, posisi widget | `…/look-and-feel/org.seeos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js` |
 | Menjalankan perintah saat build | tambah file `config/hooks/normal/NNNN-nama.hook.chroot` (executable) |
 
 Pengaturan di `/etc/xdg` dan tata letak panel hanya berlaku untuk **user baru** (yang belum punya

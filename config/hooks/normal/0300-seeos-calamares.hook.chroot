@@ -11,7 +11,7 @@ mkdir -p "$B/seeos"
 cp -r --update=none "$B/debian/." "$B/seeos/"
 rm -f "$B/seeos/debian-logo.png"
 rsvg-convert -w 256 -h 256 /usr/share/icons/hicolor/scalable/apps/seeos-logo.svg -o "$B/seeos/seeos-logo.png"
-rsvg-convert -w 512 -h 512 /usr/share/icons/hicolor/scalable/apps/seeos-logo.svg -o "$B/seeos/welcome.png"
+rsvg-convert -w 560 /usr/share/seeos/seeos-wordmark-light.svg -o "$B/seeos/welcome.png"
 
 # Versi mengikuti seeos.conf
 sed -i \
@@ -29,5 +29,6 @@ if [ -f "$DESKTOP" ]; then
 		-e "s/^Name=.*/Name=Install ${SEEOS_NAME}/" \
 		-e "s/^Name\[\(.*\)\]=.*//" \
 		-e "s/^Icon=.*/Icon=seeos-logo/" \
+		-e "s|^Exec=.*|Exec=seeos-install|" \
 		"$DESKTOP"
 fi

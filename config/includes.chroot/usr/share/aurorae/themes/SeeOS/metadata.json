@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "SeeOS Project" } ],
+        "Description": "SeeOS window decoration with macOS-style traffic-light buttons",
+        "Id": "SeeOS",
+        "License": "GPL-2.0-or-later",
+        "Name": "SeeOS",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "KWin/Decoration"
+}

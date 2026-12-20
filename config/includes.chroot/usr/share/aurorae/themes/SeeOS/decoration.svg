@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="130">
+<defs>
+<radialGradient id="decoration_tl" gradientUnits="userSpaceOnUse" cx="26" cy="26" r="26"><stop offset="0.385" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="decoration_bl" gradientUnits="userSpaceOnUse" cx="16" cy="0" r="16"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="decoration_up" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="decoration_down" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="decoration_left" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="decoration-topleft" transform="translate(0 0)"><rect width="26" height="48" fill="#000" fill-opacity="0.002"/><rect width="26" height="26" fill="url(#decoration_tl)"/><rect y="26" width="16" height="22" fill="url(#decoration_left)"/><path d="M16 48 V26 A10 10 0 0 1 26 16 H26 V48 Z" fill="#1A1D2C"/></g>
+<g id="decoration-top" transform="translate(50 0)"><rect width="10" height="48" fill="#000" fill-opacity="0.002"/><rect width="10" height="16" fill="url(#decoration_up)"/><rect y="16" width="10" height="32" fill="#1A1D2C"/></g>
+<g id="decoration-topright" transform="translate(80 0)"><rect width="26" height="48" fill="#000" fill-opacity="0.002"/><g transform="translate(26 0) scale(-1 1)"><rect width="26" height="26" fill="url(#decoration_tl)"/><rect y="26" width="16" height="22" fill="url(#decoration_left)"/><path d="M16 48 V26 A10 10 0 0 1 26 16 H26 V48 Z" fill="#1A1D2C"/></g></g>
+<g id="decoration-left" transform="translate(0 70)"><rect width="16" height="10" fill="#000" fill-opacity="0.002"/><rect width="16" height="10" fill="url(#decoration_left)"/></g>
+<g id="decoration-center" transform="translate(50 70)"><rect width="10" height="10" fill="#000" fill-opacity="0.002"/><rect width="10" height="10" fill="#161824"/></g>
+<g id="decoration-right" transform="translate(80 70)"><rect width="16" height="10" fill="#000" fill-opacity="0.002"/><g transform="translate(16 0) scale(-1 1)"><rect width="16" height="10" fill="url(#decoration_left)"/></g></g>
+<g id="decoration-bottomleft" transform="translate(0 100)"><rect width="16" height="16" fill="#000" fill-opacity="0.002"/><rect width="16" height="16" fill="url(#decoration_bl)"/></g>
+<g id="decoration-bottom" transform="translate(50 100)"><rect width="10" height="16" fill="#000" fill-opacity="0.002"/><rect width="10" height="16" fill="url(#decoration_down)"/></g>
+<g id="decoration-bottomright" transform="translate(80 100)"><rect width="16" height="16" fill="#000" fill-opacity="0.002"/><g transform="translate(16 0) scale(-1 1)"><rect width="16" height="16" fill="url(#decoration_bl)"/></g></g>
+<defs>
+<radialGradient id="decoration_inactive_tl" gradientUnits="userSpaceOnUse" cx="26" cy="26" r="26"><stop offset="0.385" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="decoration_inactive_bl" gradientUnits="userSpaceOnUse" cx="16" cy="0" r="16"><stop offset="0" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="decoration_inactive_up" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="decoration_inactive_down" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="decoration_inactive_left" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="decoration-inactive-topleft" transform="translate(200 0)"><rect width="26" height="48" fill="#000" fill-opacity="0.002"/><rect width="26" height="26" fill="url(#decoration_inactive_tl)"/><rect y="26" width="16" height="22" fill="url(#decoration_inactive_left)"/><path d="M16 48 V26 A10 10 0 0 1 26 16 H26 V48 Z" fill="#13151F"/></g>
+<g id="decoration-inactive-top" transform="translate(250 0)"><rect width="10" height="48" fill="#000" fill-opacity="0.002"/><rect width="10" height="16" fill="url(#decoration_inactive_up)"/><rect y="16" width="10" height="32" fill="#13151F"/></g>
+<g id="decoration-inactive-topright" transform="translate(280 0)"><rect width="26" height="48" fill="#000" fill-opacity="0.002"/><g transform="translate(26 0) scale(-1 1)"><rect width="26" height="26" fill="url(#decoration_inactive_tl)"/><rect y="26" width="16" height="22" fill="url(#decoration_inactive_left)"/><path d="M16 48 V26 A10 10 0 0 1 26 16 H26 V48 Z" fill="#13151F"/></g></g>
+<g id="decoration-inactive-left" transform="translate(200 70)"><rect width="16" height="10" fill="#000" fill-opacity="0.002"/><rect width="16" height="10" fill="url(#decoration_inactive_left)"/></g>
+<g id="decoration-inactive-center" transform="translate(250 70)"><rect width="10" height="10" fill="#000" fill-opacity="0.002"/><rect width="10" height="10" fill="#161824"/></g>
+<g id="decoration-inactive-right" transform="translate(280 70)"><rect width="16" height="10" fill="#000" fill-opacity="0.002"/><g transform="translate(16 0) scale(-1 1)"><rect width="16" height="10" fill="url(#decoration_inactive_left)"/></g></g>
+<g id="decoration-inactive-bottomleft" transform="translate(200 100)"><rect width="16" height="16" fill="#000" fill-opacity="0.002"/><rect width="16" height="16" fill="url(#decoration_inactive_bl)"/></g>
+<g id="decoration-inactive-bottom" transform="translate(250 100)"><rect width="10" height="16" fill="#000" fill-opacity="0.002"/><rect width="10" height="16" fill="url(#decoration_inactive_down)"/></g>
+<g id="decoration-inactive-bottomright" transform="translate(280 100)"><rect width="16" height="16" fill="#000" fill-opacity="0.002"/><g transform="translate(16 0) scale(-1 1)"><rect width="16" height="16" fill="url(#decoration_inactive_bl)"/></g></g>
+<g id="decoration-maximized-topleft" transform="translate(400 0)"><rect width="1" height="32" fill="#000" fill-opacity="0.002"/><rect width="1" height="32" fill="#1A1D2C"/></g>
+<g id="decoration-maximized-top" transform="translate(450 0)"><rect width="10" height="32" fill="#000" fill-opacity="0.002"/><rect width="10" height="32" fill="#1A1D2C"/></g>
+<g id="decoration-maximized-topright" transform="translate(480 0)"><rect width="1" height="32" fill="#000" fill-opacity="0.002"/><rect width="1" height="32" fill="#1A1D2C"/></g>
+<g id="decoration-maximized-left" transform="translate(400 70)"><rect width="1" height="10" fill="#000" fill-opacity="0.002"/><rect width="1" height="10" fill="#161824"/></g>
+<g id="decoration-maximized-center" transform="translate(450 70)"><rect width="10" height="10" fill="#000" fill-opacity="0.002"/><rect width="10" height="10" fill="#161824"/></g>
+<g id="decoration-maximized-right" transform="translate(480 70)"><rect width="1" height="10" fill="#000" fill-opacity="0.002"/><rect width="1" height="10" fill="#161824"/></g>
+<g id="decoration-maximized-bottomleft" transform="translate(400 100)"><rect width="1" height="1" fill="#000" fill-opacity="0.002"/><rect width="1" height="1" fill="#161824"/></g>
+<g id="decoration-maximized-bottom" transform="translate(450 100)"><rect width="10" height="1" fill="#000" fill-opacity="0.002"/><rect width="10" height="1" fill="#161824"/></g>
+<g id="decoration-maximized-bottomright" transform="translate(480 100)"><rect width="1" height="1" fill="#000" fill-opacity="0.002"/><rect width="1" height="1" fill="#161824"/></g>
+<g id="decoration-maximized-inactive-topleft" transform="translate(600 0)"><rect width="1" height="32" fill="#000" fill-opacity="0.002"/><rect width="1" height="32" fill="#13151F"/></g>
+<g id="decoration-maximized-inactive-top" transform="translate(650 0)"><rect width="10" height="32" fill="#000" fill-opacity="0.002"/><rect width="10" height="32" fill="#13151F"/></g>
+<g id="decoration-maximized-inactive-topright" transform="translate(680 0)"><rect width="1" height="32" fill="#000" fill-opacity="0.002"/><rect width="1" height="32" fill="#13151F"/></g>
+<g id="decoration-maximized-inactive-left" transform="translate(600 70)"><rect width="1" height="10" fill="#000" fill-opacity="0.002"/><rect width="1" height="10" fill="#161824"/></g>
+<g id="decoration-maximized-inactive-center" transform="translate(650 70)"><rect width="10" height="10" fill="#000" fill-opacity="0.002"/><rect width="10" height="10" fill="#161824"/></g>
+<g id="decoration-maximized-inactive-right" transform="translate(680 70)"><rect width="1" height="10" fill="#000" fill-opacity="0.002"/><rect width="1" height="10" fill="#161824"/></g>
+<g id="decoration-maximized-inactive-bottomleft" transform="translate(600 100)"><rect width="1" height="1" fill="#000" fill-opacity="0.002"/><rect width="1" height="1" fill="#161824"/></g>
+<g id="decoration-maximized-inactive-bottom" transform="translate(650 100)"><rect width="10" height="1" fill="#000" fill-opacity="0.002"/><rect width="10" height="1" fill="#161824"/></g>
+<g id="decoration-maximized-inactive-bottomright" transform="translate(680 100)"><rect width="1" height="1" fill="#000" fill-opacity="0.002"/><rect width="1" height="1" fill="#161824"/></g>
+</svg>

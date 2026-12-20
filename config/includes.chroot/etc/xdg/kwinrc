@@ -1,6 +1,11 @@
 [org.kde.kdecoration2]
-library=org.kde.breeze
-theme=Breeze
+# Dekorasi jendela SeeOS (Aurorae) dengan tombol bulat ala macOS
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__SeeOS
+# Tombol di kiri seperti macOS: Tutup, Minimalkan, Maksimalkan
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+ShowToolTips=true
 
 [Plugins]
 blurEnabled=true

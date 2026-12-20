@@ -1,0 +1,29 @@
+#!/bin/sh
+# Peluncur installer SeeOS (pengganti calamares-install-debian).
+#
+# Debian menjalankan Calamares lewat `pkexec`, yang membuang semua variabel
+# lingkungan sehingga Qt tidak memuat tema KDE dan installer tampil terang.
+# Di sini Calamares dijalankan sebagai root lewat sudo (user live punya sudo
+# tanpa password) dengan tema KDE + skema warna SeeOS dari /etc/xdg.
+
+# File fstab bawaan live-build mengganggu partisi
+sudo mv /etc/fstab /etc/fstab.orig.calamares 2>/dev/null
+
+# Izinkan root menggambar ke XWayland / X11 milik user live
+xhost +si:localuser:root >/dev/null 2>&1
+
+sudo env \
+	DISPLAY="${DISPLAY}" \
+	XAUTHORITY="${XAUTHORITY}" \
+	QT_QPA_PLATFORM=xcb \
+	QT_QPA_PLATFORMTHEME=kde \
+	QT_AUTO_SCREEN_SCALE_FACTOR=1 \
+	XDG_CURRENT_DESKTOP=KDE \
+	KDE_FULL_SESSION=true \
+	KDE_SESSION_VERSION=6 \
+	LANG="${LANG}" LANGUAGE="${LANGUAGE}" \
+	calamares "$@"
+
+xhost -si:localuser:root >/dev/null 2>&1
+sudo mv /etc/fstab.orig.calamares /etc/fstab 2>/dev/null
+exit 0

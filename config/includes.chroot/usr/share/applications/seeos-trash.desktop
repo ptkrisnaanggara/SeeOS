@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Trash
+Name[id]=Tong Sampah
+Comment=Open the trash
+Comment[id]=Buka tong sampah
+Exec=dolphin trash:/
+Icon=user-trash-full
+NoDisplay=true
+Terminal=false

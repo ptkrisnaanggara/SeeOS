@@ -2,9 +2,9 @@
   <!-- Ikon peluncur aplikasi ala Launchpad untuk dock SeeOS -->
   <defs>
     <linearGradient id="bg" x1="0.85" y1="0" x2="0.15" y2="1">
-      <stop offset="0" stop-color="#00C8FD"/>
-      <stop offset="0.5" stop-color="#0A6CFF"/>
-      <stop offset="1" stop-color="#2A17DC"/>
+      <stop offset="0" stop-color="#00B8FD"/>
+      <stop offset="0.5" stop-color="#2A7BFB"/>
+      <stop offset="1" stop-color="#6A3CF8"/>
     </linearGradient>
   </defs>
   <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)"/>

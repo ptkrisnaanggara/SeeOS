@@ -15,6 +15,10 @@ SEEOS_HOME_URL="${SEEOS_HOME_URL}"
 SEEOS_BUG_URL="${SEEOS_BUG_URL}"
 INFO
 
+# Lisensi & ketentuan ikut disalin ke ISO (/usr/share/doc/seeos, tidak di-commit)
+mkdir -p config/includes.chroot/usr/share/doc/seeos
+cp LICENSE TERMS.md config/includes.chroot/usr/share/doc/seeos/
+
 # Firmware didaftar manual di config/package-lists/seeos-firmware.list.chroot.
 # Deteksi otomatis dimatikan karena ikut menarik paket *-installer (contrib)
 # yang mengunduh firmware saat instal dan gagal di dalam chroot build.

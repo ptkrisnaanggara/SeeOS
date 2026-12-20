@@ -16,8 +16,8 @@ jendela "lampu lalu lintas" di kiri.
 | Menu aplikasi dari logo SeeOS di menu bar | Launchpad: semua aplikasi dalam satu grid, dengan pencarian |
 | ![Dolphin & Konsole](docs/screenshots/04-apps.jpg) | ![Tentang sistem](docs/screenshots/05-about.jpg) |
 | Global menu (menu Kate di menu bar), fastfetch dengan logo SeeOS | Pusat Info — "Tentang Sistem Ini" |
-| ![Installer](docs/screenshots/06-installer.jpg) | |
-| Installer Calamares bertema gelap* | |
+| ![Installer](docs/screenshots/06-installer.jpg) | ![Tentang SeeOS](docs/screenshots/07-about-seeos.jpg) |
+| Installer Calamares bertema gelap* | Jendela "Tentang SeeOS": pembuat, lisensi, ketentuan |
 
 <sub>Diambil dari rootfs SeeOS 1.0 yang dijalankan di display virtual (sesi Plasma X11, render
 perangkat lunak). \*Peringatan merah di installer muncul karena lingkungan screenshot tidak punya disk.</sub>
@@ -88,10 +88,12 @@ config/includes.chroot/       # File yang disalin apa adanya ke sistem
   usr/share/color-schemes/SeeOS.colors                # skema warna
   usr/share/seeos/wallpaper.svg                       # sumber wallpaper
 docs/brand/                   # logo resmi (SVG) + gambar asli
+LICENSE, TERMS.md             # lisensi GPL-2.0 serta syarat & ketentuan (ikut disalin ke ISO)
   usr/share/icons/hicolor/scalable/apps/seeos-logo.svg# logo (versi wordmark di usr/share/seeos/)
   usr/share/aurorae/themes/SeeOS/                     # dekorasi jendela (tombol lampu lalu lintas)
   etc/xdg/fastfetch/ + usr/share/seeos/fastfetch-logo.txt  # logo & warna fastfetch
   usr/bin/seeos-install                               # peluncur Calamares bertema
+  usr/bin/seeos-about                                 # jendela "Tentang SeeOS"
   usr/share/plasma/plasmoids/org.seeos.launchpad/     # applet Launchpad (grid semua aplikasi)
   etc/calamares/branding/seeos/                       # branding installer
 docker/                       # Lingkungan build (Dockerfile + entrypoint)
@@ -121,7 +123,42 @@ Pengaturan di `/etc/xdg` dan tata letak panel hanya berlaku untuk **user baru** 
 make lint   # shellcheck + validasi JSON & JS
 ```
 
+## Tentang
+
+| | |
+|---|---|
+| Nama | SeeOS 1.0 "Aurora" |
+| Pembuat & pengelola | [**ptkrisnaanggara**](https://github.com/ptkrisnaanggara) (Krisna Anggara) |
+| Basis | Debian 13 "trixie" + KDE Plasma 6 |
+| Status | Proyek pribadi sumber terbuka, bukan produk resmi Debian, KDE, maupun Apple |
+| Unduh | [Halaman rilis](https://github.com/ptkrisnaanggara/SeeOS/releases) (selalu cek `sha256sum -c`) |
+| Laporan bug & saran | [GitHub Issues](https://github.com/ptkrisnaanggara/SeeOS/issues) |
+
+Di dalam SeeOS, info ini juga tersedia lewat aplikasi **Tentang SeeOS** (Launchpad atau menu
+Sistem). Teks lisensi dan ketentuan ikut terpasang di `/usr/share/doc/seeos/`.
+
 ## Lisensi
 
-Konfigurasi & skrip: GPL-2.0-or-later. Artwork (logo & wallpaper): CC-BY-SA-4.0.
-Paket di dalam ISO mengikuti lisensi masing-masing dari Debian.
+| Bagian | Lisensi |
+|---|---|
+| Skrip build, konfigurasi, applet SeeOS | [GNU GPL v2 atau yang lebih baru](LICENSE) |
+| Wallpaper, skema warna, tema jendela | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.id) |
+| Nama & logo SeeOS | © 2026 ptkrisnaanggara, semua hak dilindungi (lihat [ketentuan merek](TERMS.md#6-merek-dagang)) |
+| Paket di dalam ISO | Lisensi masing-masing dari Debian (`/usr/share/doc/<paket>/copyright`) |
+
+Applet Launchpad diturunkan dari Application Dashboard KDE karya Eike Hein (GPL-2.0-or-later).
+
+## Syarat & ketentuan, privasi, dan merek dagang
+
+Ringkasnya (versi lengkap: **[TERMS.md](TERMS.md)**):
+
+- **Tanpa jaminan.** SeeOS disediakan apa adanya; pembuat tidak bertanggung jawab atas kehilangan
+  data atau kerusakan akibat pemakaian. **Cadangkan data sebelum menginstal.**
+- **Privasi.** SeeOS tidak punya telemetri dan tidak mengumpulkan data pribadi. Aplikasi seperti
+  Firefox, Discover/Flathub, dan pembaruan Debian terhubung ke server penyedianya masing-masing.
+- **Firmware non-free.** ISO menyertakan firmware tertutup dari arsip Debian agar perangkat keras
+  langsung berfungsi; pemakaiannya mengikuti lisensi produsen.
+- **Merek dagang.** Debian, KDE/Plasma, Firefox, Linux, dan macOS adalah merek pemiliknya
+  masing-masing. "Ala macOS" hanya menggambarkan gaya tata letak; tidak ada aset Apple di SeeOS.
+- **Versi turunan.** Boleh dibuat sesuai GPL, tetapi pakai nama/logo berbeda atau tandai jelas
+  bahwa itu bukan rilis resmi SeeOS.

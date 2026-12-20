@@ -1,0 +1,20 @@
+#!/bin/sh
+# Jendela "Tentang SeeOS": versi, pembuat, lisensi, dan tautan penting.
+# shellcheck disable=SC1091
+. /etc/os-release
+DOC=/usr/share/doc/seeos
+HOME_URL="${HOME_URL:-https://github.com/ptkrisnaanggara/SeeOS}"
+
+exec kdialog --title "Tentang SeeOS" --icon seeos-logo --msgbox "\
+<h2>${PRETTY_NAME}</h2>
+<p>Sistem operasi berbasis Debian 13 &quot;trixie&quot; dengan KDE Plasma 6.</p>
+<p><b>Pembuat:</b> <a href=\"https://github.com/ptkrisnaanggara\">ptkrisnaanggara</a> (Krisna Anggara)<br/>
+<b>Situs:</b> <a href=\"${HOME_URL}\">${HOME_URL}</a><br/>
+<b>Laporkan bug:</b> <a href=\"${BUG_REPORT_URL}\">GitHub Issues</a></p>
+<p><b>Lisensi:</b> GNU GPL versi 2 atau yang lebih baru
+(<a href=\"file://${DOC}/LICENSE\">teks lisensi</a>).<br/>
+Wallpaper &amp; tema: CC BY-SA 4.0. Nama dan logo SeeOS &copy; 2026 ptkrisnaanggara.<br/>
+Paket di dalamnya mengikuti lisensi masing-masing (lihat /usr/share/doc).</p>
+<p><a href=\"file://${DOC}/TERMS.md\">Syarat &amp; Ketentuan dan Privasi</a></p>
+<p><small>SeeOS disediakan apa adanya, tanpa jaminan apa pun. SeeOS tidak mengumpulkan data pribadi.<br/>
+Tidak berafiliasi dengan Debian, KDE, maupun Apple.</small></p>"

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=About SeeOS
+Name[id]=Tentang SeeOS
+Comment=Version, author, license and terms of SeeOS
+Comment[id]=Versi, pembuat, lisensi, dan ketentuan SeeOS
+Exec=seeos-about
+Icon=seeos-logo
+Categories=System;
+Keywords=about;license;terms;privacy;tentang;lisensi;ketentuan;

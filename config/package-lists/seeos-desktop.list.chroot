@@ -9,6 +9,7 @@ plasma-browser-integration
 # Application Dashboard (peluncur ala Launchpad di dock) & widget tambahan
 # Menu global ala macOS juga untuk aplikasi GTK
 appmenu-gtk3-module
+kdialog
 kinfocenter
 systemsettings
 powerdevil

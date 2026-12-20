@@ -19,6 +19,8 @@ HOME_URL="${SEEOS_HOME_URL}"
 SUPPORT_URL="${SEEOS_HOME_URL}"
 BUG_REPORT_URL="${SEEOS_BUG_URL}"
 LOGO=seeos-logo
+VENDOR_NAME="ptkrisnaanggara"
+VENDOR_URL="https://github.com/ptkrisnaanggara"
 OSR
 ln -sf ../usr/lib/os-release /etc/os-release
 

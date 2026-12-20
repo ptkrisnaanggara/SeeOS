@@ -1,0 +1,27 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "SeeOS"
+            },
+            {
+                "Email": "hein@kde.org",
+                "Name": "Eike Hein"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Full-screen grid of all applications, like macOS Launchpad",
+        "Description[id]": "Kisi layar penuh berisi semua aplikasi, seperti Launchpad di macOS",
+        "EnabledByDefault": true,
+        "Icon": "seeos-launchpad",
+        "Id": "org.seeos.launchpad",
+        "License": "GPL-2.0+",
+        "Name": "Launchpad",
+        "Website": "https://github.com/ptkrisnaanggara/SeeOS"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

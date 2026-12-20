@@ -57,8 +57,8 @@ setOpt(dock, "floating", true);
 setOpt(dock, "lengthMode", "fit");
 setOpt(dock, "alignment", "center");
 
-// Peluncur layar penuh ala Launchpad
-var launchpad = dock.addWidget("org.kde.plasma.kickerdash");
+// Launchpad: semua aplikasi dalam satu grid layar penuh (applet org.seeos.launchpad)
+var launchpad = dock.addWidget("org.seeos.launchpad");
 launchpad.currentConfigGroup = ["General"];
 launchpad.writeConfig("icon", "seeos-launchpad");
 

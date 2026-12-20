@@ -13,7 +13,7 @@ jendela "lampu lalu lintas" di kiri.
 | | |
 |---|---|
 | ![Menu aplikasi](docs/screenshots/02-menu.jpg) | ![Launchpad](docs/screenshots/03-launchpad.jpg) |
-| Menu aplikasi dari logo SeeOS di menu bar | Launchpad layar penuh dari ikon pertama dock |
+| Menu aplikasi dari logo SeeOS di menu bar | Launchpad: semua aplikasi dalam satu grid, dengan pencarian |
 | ![Dolphin & Konsole](docs/screenshots/04-apps.jpg) | ![Tentang sistem](docs/screenshots/05-about.jpg) |
 | Global menu (menu Kate di menu bar), fastfetch dengan logo SeeOS | Pusat Info — "Tentang Sistem Ini" |
 | ![Installer](docs/screenshots/06-installer.jpg) | |
@@ -92,6 +92,7 @@ docs/brand/                   # logo resmi (SVG) + gambar asli
   usr/share/aurorae/themes/SeeOS/                     # dekorasi jendela (tombol lampu lalu lintas)
   etc/xdg/fastfetch/ + usr/share/seeos/fastfetch-logo.txt  # logo & warna fastfetch
   usr/bin/seeos-install                               # peluncur Calamares bertema
+  usr/share/plasma/plasmoids/org.seeos.launchpad/     # applet Launchpad (grid semua aplikasi)
   etc/calamares/branding/seeos/                       # branding installer
 docker/                       # Lingkungan build (Dockerfile + entrypoint)
 ```

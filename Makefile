@@ -12,6 +12,7 @@ lint:           ## Cek skrip shell & file konfigurasi
 	shellcheck build.sh docker/entrypoint.sh
 	python3 -m json.tool config/includes.chroot/usr/share/plasma/look-and-feel/org.seeos.desktop/metadata.json >/dev/null
 	python3 -m json.tool config/includes.chroot/usr/share/wallpapers/SeeOS/metadata.json >/dev/null
+	python3 -m json.tool config/includes.chroot/usr/share/plasma/plasmoids/org.seeos.launchpad/metadata.json >/dev/null
 	node --check config/includes.chroot/usr/share/plasma/look-and-feel/org.seeos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
 
 test-vm:        ## Jalankan ISO di QEMU (UEFI)

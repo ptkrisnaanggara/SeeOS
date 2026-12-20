@@ -7,7 +7,6 @@ plasma-discover-backend-flatpak
 plasma-systemmonitor
 plasma-browser-integration
 # Application Dashboard (peluncur ala Launchpad di dock) & widget tambahan
-plasma-widgets-addons
 # Menu global ala macOS juga untuk aplikasi GTK
 appmenu-gtk3-module
 kinfocenter

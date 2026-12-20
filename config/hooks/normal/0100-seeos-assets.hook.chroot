@@ -28,3 +28,10 @@ rsvg-convert -w 400 -h 225 /usr/share/seeos/wallpaper.svg -o "$WP/screenshot.png
 		| sed '/^\[General\]/,/^$/d'
 } > /etc/xdg/kdeglobals
 rm -f /etc/xdg/kdeglobals.seeos-base
+
+# Splash menu boot ISO (disalin ke binary/ oleh 0600-seeos-bootmenu.hook.binary)
+. /etc/seeos-release
+sed "s/@VERSION@/${SEEOS_VERSION} ${SEEOS_CODENAME}/" /usr/share/seeos/boot-splash.svg > /tmp/boot-splash.svg
+rsvg-convert -w 800 -h 600 -b '#0E1018' /tmp/boot-splash.svg -o /usr/share/seeos/boot-splash-800x600.png
+rsvg-convert -w 640 -h 480 -b '#0E1018' /tmp/boot-splash.svg -o /usr/share/seeos/boot-splash-640x480.png
+rm -f /tmp/boot-splash.svg

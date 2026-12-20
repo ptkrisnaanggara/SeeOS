@@ -5,3 +5,12 @@ find boot isolinux -name '*.cfg' -exec sed -i \
 	-e 's/Live system/SeeOS Live/g' \
 	-e 's/Debian GNU\/Linux/SeeOS/g' \
 	{} + 2>/dev/null || true
+
+# Ganti gambar splash bawaan live-build dengan splash SeeOS (dirender di chroot)
+SPLASH=../chroot/usr/share/seeos
+if [ -f boot/grub/splash.png ] && [ -f "$SPLASH/boot-splash-800x600.png" ]; then
+	cp "$SPLASH/boot-splash-800x600.png" boot/grub/splash.png
+fi
+if [ -f isolinux/splash.png ] && [ -f "$SPLASH/boot-splash-640x480.png" ]; then
+	cp "$SPLASH/boot-splash-640x480.png" isolinux/splash.png
+fi

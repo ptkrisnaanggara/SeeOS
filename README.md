@@ -4,6 +4,24 @@
 dibangun memakai [`live-build`](https://live-team.pages.debian.net/live-manual/). Hasilnya berupa
 ISO *live* (bisa dicoba tanpa instal) yang bisa diinstal ke disk lewat installer grafis **Calamares**.
 
+## Screenshot
+
+![Desktop SeeOS](docs/screenshots/02-desktop.jpg)
+
+| | |
+|---|---|
+| ![Menu aplikasi](docs/screenshots/03-menu.jpg) | ![Dolphin & Konsole](docs/screenshots/04-apps.jpg) |
+| Menu aplikasi (Kickoff) dengan logo SeeOS | Dolphin & Konsole + fastfetch |
+| ![Tentang sistem](docs/screenshots/05-about.jpg) | ![Skema warna](docs/screenshots/06-settings-colors.jpg) |
+| Pusat Info — "Tentang Sistem Ini" | System Settings — skema warna SeeOS |
+| ![Layar login](docs/screenshots/07-login.jpg) | ![Installer](docs/screenshots/08-installer.jpg) |
+| Layar login SDDM | Installer Calamares bermerek SeeOS* |
+| ![Pusat Selamat Datang](docs/screenshots/01-welcome.jpg) | |
+| Pusat Selamat Datang saat login pertama | |
+
+<sub>Diambil dari rootfs ISO SeeOS 1.0 yang dijalankan di display virtual (sesi Plasma X11, render
+perangkat lunak). \*Peringatan merah di installer muncul karena lingkungan screenshot tidak punya disk.</sub>
+
 ## Fitur
 
 | Bagian | Isi |

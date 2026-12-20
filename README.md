@@ -6,6 +6,8 @@ ISO *live* (bisa dicoba tanpa instal) yang bisa diinstal ke disk lewat installer
 Tampilannya terinspirasi macOS: menu bar global di atas, dock mengambang di bawah, dan tombol
 jendela "lampu lalu lintas" di kiri.
 
+🌐 **Situs:** <https://ptkrisnaanggara.github.io/SeeOS/> · 📥 **Unduh:** [rilis terbaru](https://github.com/ptkrisnaanggara/SeeOS/releases/latest)
+
 ## Screenshot
 
 ![Desktop SeeOS](docs/screenshots/01-desktop.jpg)
@@ -88,6 +90,7 @@ config/includes.chroot/       # File yang disalin apa adanya ke sistem
   usr/share/color-schemes/SeeOS.colors                # skema warna
   usr/share/seeos/wallpaper.svg                       # sumber wallpaper
 docs/brand/                   # logo resmi (SVG) + gambar asli
+docs/index.html               # situs GitHub Pages (sumber: branch main, folder /docs)
 LICENSE, TERMS.md             # lisensi GPL-2.0 serta syarat & ketentuan (ikut disalin ke ISO)
   usr/share/icons/hicolor/scalable/apps/seeos-logo.svg# logo (versi wordmark di usr/share/seeos/)
   usr/share/aurorae/themes/SeeOS/                     # dekorasi jendela (tombol lampu lalu lintas)

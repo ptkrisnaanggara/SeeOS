@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeeOS — Linux berbasis Debian & KDE Plasma dengan tampilan ala macOS</title>
+<meta name="description" content="SeeOS adalah distro Linux berbasis Debian 13 dan KDE Plasma 6 dengan menu bar global, dock, dan Launchpad. Gratis dan sumber terbuka.">
+<meta name="author" content="ptkrisnaanggara">
+<meta name="theme-color" content="#060918">
+<link rel="icon" type="image/svg+xml" href="brand/seeos-logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SeeOS 1.0 &quot;Aurora&quot;">
+<meta property="og:description" content="Linux berbasis Debian 13 + KDE Plasma 6 dengan tampilan ala macOS.">
+<meta property="og:image" content="https://ptkrisnaanggara.github.io/SeeOS/screenshots/01-desktop.jpg">
+<meta property="og:url" content="https://ptkrisnaanggara.github.io/SeeOS/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #060918;
+    --bg-2: #0d1030;
+    --panel: rgba(255, 255, 255, 0.045);
+    --panel-border: rgba(255, 255, 255, 0.09);
+    --text: #e8ecf6;
+    --muted: #9aa3bd;
+    --cyan: #00c8fd;
+    --blue: #1f5bff;
+    --indigo: #2a17dc;
+    --grad: linear-gradient(120deg, #00c8fd 0%, #0a7bfc 45%, #2a17dc 100%);
+    --radius: 18px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 600px at 15% -10%, rgba(0, 200, 253, 0.18), transparent 60%),
+      radial-gradient(900px 700px at 95% 10%, rgba(42, 23, 220, 0.25), transparent 60%),
+      var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #4da3ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Navigation — a slim bar, like the SeeOS menu bar */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(6, 9, 24, 0.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--panel-border);
+  }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 56px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  nav .brand img { width: 26px; height: 26px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 0.95rem; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 760px) { nav .links a:not(.nav-cta) { display: none; } }
+  .nav-cta { color: var(--text) !important; background: var(--blue); padding: 6px 14px; border-radius: 999px; }
+
+  /* Hero */
+  header.hero { padding: 88px 0 48px; text-align: center; }
+  .hero .wordmark { width: min(440px, 80vw); margin: 0 auto 28px; }
+  .hero h1 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.02em;
+  }
+  .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 auto 34px; }
+  .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 1rem;
+    border: 1px solid var(--panel-border); color: var(--text); background: var(--panel);
+  }
+  .btn:hover { text-decoration: none; border-color: rgba(255, 255, 255, 0.25); }
+  .btn.primary { background: var(--grad); border: 0; box-shadow: 0 10px 30px rgba(10, 123, 252, 0.35); }
+  .btn svg { width: 18px; height: 18px; }
+  .meta { margin-top: 18px; font-size: 0.88rem; color: var(--muted); }
+
+  .shot-hero {
+    margin: 56px auto 0; max-width: 1040px; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+
+  section { padding: 80px 0; }
+  section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 10px; letter-spacing: -0.01em; }
+  section p.sub { color: var(--muted); margin: 0 0 40px; max-width: 680px; }
+
+  /* Features */
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .card .ic {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--grad); margin-bottom: 16px;
+  }
+  .card .ic svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  /* Gallery */
+  .gallery { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .gallery figure { margin: 0; }
+  .gallery a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--panel-border); }
+  .gallery img { transition: transform 0.3s ease; }
+  .gallery a:hover img { transform: scale(1.03); }
+  .gallery figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+  /* Download */
+  .download { display: grid; gap: 18px; grid-template-columns: 1.2fr 1fr; align-items: start; }
+  .download > * { min-width: 0; }
+  @media (max-width: 860px) { .download { grid-template-columns: 1fr; } }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 22px 48px; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(31, 91, 255, 0.18); color: #8fc2ff; font-weight: 700;
+  }
+  ol.steps h3 { margin: 2px 0 6px; font-size: 1.02rem; }
+  ol.steps p { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; }
+  pre {
+    margin: 0; padding: 14px 16px; border-radius: 12px; overflow-x: auto;
+    background: #0a0d1f; border: 1px solid var(--panel-border);
+    font: 0.86rem/1.55 "JetBrains Mono", "Hack", ui-monospace, monospace; color: #cfe3ff;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  td { padding: 10px 0; border-bottom: 1px solid var(--panel-border); vertical-align: top; }
+  td:first-child { color: var(--muted); width: 42%; padding-right: 12px; }
+  .note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+
+  /* About */
+  .about { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .about .card p + p { margin-top: 10px; }
+
+  footer { border-top: 1px solid var(--panel-border); padding: 36px 0 48px; color: var(--muted); font-size: 0.9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  footer .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
+  footer .brand img { width: 22px; height: 22px; }
+  footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer small { flex-basis: 100%; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="brand/seeos-logo.svg" alt="">SeeOS</a>
+    <div class="links">
+      <a href="#fitur">Fitur</a>
+      <a href="#screenshot">Screenshot</a>
+      <a href="#unduh">Unduh</a>
+      <a href="#tentang">Tentang</a>
+      <a href="https://github.com/ptkrisnaanggara/SeeOS">GitHub</a>
+      <a class="nav-cta" href="#unduh">Unduh</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="wordmark" src="brand/seeos-wordmark-light.svg" alt="SeeOS">
+    <h1>Linux yang rapi, <span>indah, dan siap pakai.</span></h1>
+    <p class="lead">SeeOS adalah sistem operasi berbasis Debian 13 dan KDE Plasma 6 dengan tampilan ala macOS:
+      menu bar global, dock mengambang, dan Launchpad. Gratis, sumber terbuka, tanpa telemetri.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/ptkrisnaanggara/SeeOS/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        Unduh SeeOS 1.0
+      </a>
+      <a class="btn" href="https://github.com/ptkrisnaanggara/SeeOS">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        Kode sumber
+      </a>
+    </div>
+    <p class="meta">Versi 1.0 "Aurora" · 64-bit (amd64) · ISO live ±2,3 GB · BIOS &amp; UEFI</p>
+    <div class="shot-hero">
+      <img src="screenshots/01-desktop.jpg" width="1920" height="1080" alt="Desktop SeeOS dengan menu bar di atas dan dock di bawah">
+    </div>
+  </div>
+</header>
+
+<section id="fitur">
+  <div class="wrap">
+    <h2>Semua yang kamu butuhkan, sejak pertama nyala</h2>
+    <p class="sub">SeeOS memadukan kestabilan Debian dengan desktop KDE Plasma yang modern, lalu menatanya agar terasa akrab dan nyaman.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 8h18"/></svg></div>
+        <h3>Tampilan ala macOS</h3>
+        <p>Menu bar global di atas, dock mengambang di bawah, dan tombol jendela merah-kuning-hijau di kiri.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/></svg></div>
+        <h3>Launchpad</h3>
+        <p>Semua aplikasi dalam satu grid layar penuh, lengkap dengan pencarian instan.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Stabil berbasis Debian 13</h3>
+        <p>Fondasi Debian "trixie" dengan pembaruan keamanan resmi dan ribuan paket siap pasang.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h12l-2 7h-8z"/><path d="M8 9l-2 13h12l-2-13"/></svg></div>
+        <h3>Aplikasi siap pakai</h3>
+        <p>Firefox, Dolphin, Konsole, Kate, Okular, Gwenview, Spectacle, Ark, plus Discover dan Flathub.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l2-2a7 7 0 0 1 10 0l2 2"/><path d="M8.5 15.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+        <h3>Perangkat keras langsung jalan</h3>
+        <p>Firmware Wi-Fi, GPU, dan audio, microcode Intel/AMD, PipeWire, Bluetooth, dan printer.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Coba dulu, instal kemudian</h3>
+        <p>Boot langsung dari USB tanpa mengubah disk, lalu instal dengan installer Calamares bertema gelap.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg></div>
+        <h3>Privasi terjaga</h3>
+        <p>Tanpa telemetri dan tanpa pelacakan. SeeOS tidak mengumpulkan data pribadimu.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
+        <h3>Sumber terbuka</h3>
+        <p>Dibangun dengan live-build. Ubah nama, aplikasi, atau tampilan, lalu build ISO sendiri dengan satu perintah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshot">
+  <div class="wrap">
+    <h2>Lihat lebih dekat</h2>
+    <p class="sub">Semua screenshot diambil langsung dari SeeOS 1.0.</p>
+    <div class="gallery">
+      <figure><a href="screenshots/03-launchpad.jpg"><img src="screenshots/03-launchpad.jpg" width="1920" height="1080" alt="Launchpad SeeOS"></a><figcaption>Launchpad: semua aplikasi dalam satu grid</figcaption></figure>
+      <figure><a href="screenshots/04-apps.jpg"><img src="screenshots/04-apps.jpg" width="1920" height="1080" alt="Dolphin dan Konsole"></a><figcaption>Global menu, Dolphin, dan fastfetch berlogo SeeOS</figcaption></figure>
+      <figure><a href="screenshots/02-menu.jpg"><img src="screenshots/02-menu.jpg" width="1920" height="1080" alt="Menu aplikasi"></a><figcaption>Menu aplikasi dari logo SeeOS di menu bar</figcaption></figure>
+      <figure><a href="screenshots/06-installer.jpg"><img src="screenshots/06-installer.jpg" width="1920" height="1080" alt="Installer SeeOS"></a><figcaption>Installer Calamares bertema gelap</figcaption></figure>
+      <figure><a href="screenshots/05-about.jpg"><img src="screenshots/05-about.jpg" width="1920" height="1080" alt="Pusat Info"></a><figcaption>Pusat Info: "Tentang Sistem Ini"</figcaption></figure>
+      <figure><a href="screenshots/07-about-seeos.jpg"><img src="screenshots/07-about-seeos.jpg" width="1920" height="1080" alt="Tentang SeeOS"></a><figcaption>Tentang SeeOS: pembuat, lisensi, dan ketentuan</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="unduh">
+  <div class="wrap">
+    <h2>Unduh &amp; pasang</h2>
+    <p class="sub">ISO SeeOS dipecah menjadi dua bagian karena batas ukuran file di GitHub. Gabungkan, verifikasi, lalu tulis ke USB.</p>
+    <div class="download">
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <h3>Unduh semua file dari halaman rilis</h3>
+            <p><code>…iso.part-00</code>, <code>…iso.part-01</code>, dan <code>…iso.sha256</code> dari
+              <a href="https://github.com/ptkrisnaanggara/SeeOS/releases/latest">rilis terbaru</a>.</p>
+          </li>
+          <li>
+            <h3>Gabungkan &amp; verifikasi</h3>
+            <p>Linux / macOS:</p>
+            <pre>cat seeos-1.0-amd64.hybrid.iso.part-* &gt; seeos-1.0-amd64.hybrid.iso
+sha256sum -c seeos-1.0-amd64.hybrid.iso.sha256</pre>
+            <p style="margin-top:10px">Windows (Command Prompt):</p>
+            <pre>copy /b seeos-1.0-amd64.hybrid.iso.part-00 + seeos-1.0-amd64.hybrid.iso.part-01 seeos-1.0-amd64.hybrid.iso</pre>
+          </li>
+          <li>
+            <h3>Tulis ke USB</h3>
+            <p>Pakai <a href="https://www.ventoy.net">Ventoy</a>, <a href="https://etcher.balena.io">balenaEtcher</a>, atau <code>dd</code>. Bisa juga dicoba di VirtualBox atau QEMU.</p>
+          </li>
+          <li>
+            <h3>Boot &amp; instal</h3>
+            <p>Sesi live masuk otomatis. Klik <b>Install SeeOS</b> di desktop. <b>Cadangkan data</b> sebelum menginstal.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Kebutuhan sistem</h3>
+        <table>
+          <tr><td>Prosesor</td><td>64-bit (x86-64), 2 inti atau lebih</td></tr>
+          <tr><td>Memori</td><td>4 GB (disarankan 8 GB)</td></tr>
+          <tr><td>Penyimpanan</td><td>Minimal 15 GB</td></tr>
+          <tr><td>Firmware</td><td>BIOS lama atau UEFI</td></tr>
+          <tr><td>Media instal</td><td>USB 4 GB atau lebih</td></tr>
+          <tr><td>Login sesi live</td><td>User <code>seeos</code>, tanpa password</td></tr>
+        </table>
+        <p class="note">Secure Boot didukung lewat shim Debian. Jika gagal boot, coba matikan Secure Boot di pengaturan BIOS/UEFI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <h2>Tentang SeeOS</h2>
+    <p class="sub">Proyek pribadi sumber terbuka yang dibuat dan dikelola oleh <a href="https://github.com/ptkrisnaanggara">ptkrisnaanggara</a> (Krisna Anggara).</p>
+    <div class="about">
+      <div class="card">
+        <h3>Lisensi</h3>
+        <p>Skrip build, konfigurasi, dan applet SeeOS berlisensi <a href="https://github.com/ptkrisnaanggara/SeeOS/blob/main/LICENSE">GNU GPL v2 atau lebih baru</a>.
+          Wallpaper dan tema berlisensi CC BY-SA 4.0. Nama dan logo SeeOS © 2026 ptkrisnaanggara.</p>
+        <p>Paket di dalam ISO mengikuti lisensi masing-masing dari Debian.</p>
+      </div>
+      <div class="card">
+        <h3>Syarat &amp; privasi</h3>
+        <p>SeeOS disediakan apa adanya, tanpa jaminan. SeeOS tidak punya telemetri dan tidak mengumpulkan data pribadi.</p>
+        <p><a href="https://github.com/ptkrisnaanggara/SeeOS/blob/main/TERMS.md">Baca Syarat &amp; Ketentuan lengkap →</a></p>
+      </div>
+      <div class="card">
+        <h3>Merek dagang</h3>
+        <p>SeeOS tidak berafiliasi dengan Debian, KDE, maupun Apple. Debian, KDE, Plasma, Firefox, Linux, dan macOS adalah merek dagang milik pemiliknya masing-masing.</p>
+      </div>
+      <div class="card">
+        <h3>Ikut berkontribusi</h3>
+        <p>Temukan bug atau punya ide? Laporkan di <a href="https://github.com/ptkrisnaanggara/SeeOS/issues">GitHub Issues</a>, atau kirim pull request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><img src="brand/seeos-logo.svg" alt="">SeeOS</span>
+    <div class="links">
+      <a href="https://github.com/ptkrisnaanggara/SeeOS">GitHub</a>
+      <a href="https://github.com/ptkrisnaanggara/SeeOS/releases">Rilis</a>
+      <a href="https://github.com/ptkrisnaanggara/SeeOS/issues">Laporkan bug</a>
+      <a href="https://github.com/ptkrisnaanggara/SeeOS/blob/main/TERMS.md">Syarat &amp; Ketentuan</a>
+      <a href="https://github.com/ptkrisnaanggara/SeeOS/blob/main/LICENSE">Lisensi</a>
+    </div>
+    <small>© 2026 ptkrisnaanggara · SeeOS tidak berafiliasi dengan Debian, KDE, maupun Apple.</small>
+  </div>
+</footer>
+
+</body>
+</html>
